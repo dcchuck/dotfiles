@@ -85,3 +85,28 @@ if [ ! -h "$mise_config_link" ]; then
 else
   echo "Mise config symlink already exists. Skipping."
 fi
+
+# Ghostty configuration setup
+# The symlink makes future dotfile edits available without rerunning setup.
+ghostty_config_dir="$HOME/Library/Application Support/com.mitchellh.ghostty"
+ghostty_config_link="$ghostty_config_dir/config.ghostty"
+ghostty_config_source="$HOME/dotfiles/ghostty.config"
+
+echo "Setting up Ghostty configuration..."
+if [ -L "$ghostty_config_link" ]; then
+  if [ "$(readlink "$ghostty_config_link")" = "$ghostty_config_source" ]; then
+    echo "Ghostty config symlink already exists. Skipping."
+  else
+    echo "Ghostty config points elsewhere. Leaving it unchanged: $ghostty_config_link"
+  fi
+elif [ -e "$ghostty_config_link" ] && { [ ! -f "$ghostty_config_link" ] || [ -s "$ghostty_config_link" ]; }; then
+  echo "Existing Ghostty config found. Leaving it unchanged: $ghostty_config_link"
+else
+  mkdir -p "$ghostty_config_dir" || exit 1
+  # Ghostty may create an empty config on first launch.
+  if [ -f "$ghostty_config_link" ]; then
+    rm "$ghostty_config_link" || exit 1
+  fi
+  ln -s "$ghostty_config_source" "$ghostty_config_link" || exit 1
+  echo "Ghostty config symlink created successfully!"
+fi
