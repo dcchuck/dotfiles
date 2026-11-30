@@ -4,5 +4,13 @@ idiomatic_version_file_enable_tools = []
 
 [tools]
 node = "lts"
-python = "3.13"
+python = "latest"
 pnpm = "10.11.0"
+awscli = { version = "latest", symlink_bins = "true" }
+kubectl = "latest"
+rust = "stable"
+docker-cli = "latest"
+helm = "3.20.2"
+minikube = "latest"
+yq = "latest"
+jq = "latest"

@@ -90,8 +90,13 @@ fi
 
 # Ghostty configuration setup
 # The symlink makes future dotfile edits available without rerunning setup.
-ghostty_config_dir="$HOME/Library/Application Support/com.mitchellh.ghostty"
-ghostty_config_link="$ghostty_config_dir/config.ghostty"
+if [[ "$(uname -s)" == Darwin ]]; then
+  ghostty_config_dir="$HOME/Library/Application Support/com.mitchellh.ghostty"
+  ghostty_config_link="$ghostty_config_dir/config.ghostty"
+else
+  ghostty_config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+  ghostty_config_link="$ghostty_config_dir/config"
+fi
 ghostty_config_source="$HOME/dotfiles/ghostty.config"
 
 echo "Setting up Ghostty configuration..."
@@ -115,14 +120,21 @@ fi
 
 # Raycast has no supported importer for our readable policy file.
 # Keep its manual steps visible when bootstrapping another Mac.
-echo ""
-echo "Raycast setup (manual):"
-echo "  Keep application launching enabled; disable non-app commands unless opted in."
-echo "  Set aliases: ChatGPT=openai, Claude=anthropic, Ghostty=terminal."
-echo "  Hide Apple's Terminal in Raycast; leave Ghostty enabled."
-echo "  Follow: $setup_dir/../raycast/README.md"
-echo "  These preferences are documented, not automatically applied by this script."
-echo ""
+if [[ "$(uname -s)" == Darwin ]]; then
+  echo ""
+  echo "Raycast setup (manual):"
+  echo "  Keep application launching enabled; disable non-app commands unless opted in."
+  echo "  Set aliases: ChatGPT=openai, Claude=anthropic, Ghostty=terminal."
+  echo "  Hide Apple's Terminal in Raycast; leave Ghostty enabled."
+  echo "  Follow: $setup_dir/../raycast/README.md"
+  echo "  These preferences are documented, not automatically applied by this script."
+  echo ""
+fi
 
 # Apply the checked-in Claude, OpenAI, and Linear icons to installed apps.
-"$setup_dir/install-app-icons" || exit 1
+# TODO: Linux equivalent (e.g. .desktop overrides in ~/.local/share/applications).
+if [[ "$(uname -s)" == Darwin ]]; then
+  "$setup_dir/install-app-icons" || exit 1
+else
+  echo "Skipping app icons: not yet implemented on $(uname -s)."
+fi

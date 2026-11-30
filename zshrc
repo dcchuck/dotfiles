@@ -1,5 +1,12 @@
-# Homebrew for packages
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# Homebrew for packages (macOS)
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+# OrbStack-provided Docker and Kubernetes CLIs (fallback when not managed by mise)
+if [[ -d "$HOME/.orbstack/bin" ]]; then
+  export PATH="$PATH:$HOME/.orbstack/bin"
+fi
 
 # mise-en-place for developer tooling
 eval "$(mise activate zsh)"
@@ -30,12 +37,16 @@ alias c=claude
 alias b=brew
 alias x='codex'
 # Function
-alias flushdns="sudo killall -HUP mDNSResponder"
+if [[ "$(uname -s)" == Darwin ]]; then
+  alias flushdns="sudo killall -HUP mDNSResponder"
+fi
 alias sourceme="source $HOME/.zshrc"
 
 # Path Section
-# code
-export PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
+# code (macOS app bundle; Linux packages put it on PATH already)
+if [[ -d "/Applications/Visual Studio Code.app" ]]; then
+  export PATH="/Applications/Visual Studio Code.app/Contents/Resources/app/bin:$PATH"
+fi
 # my custom scripts that I want added to my path
 export PATH="$HOME/dotfiles/bin/user:$PATH"
 
