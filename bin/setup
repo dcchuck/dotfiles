@@ -1,5 +1,7 @@
 #!/bin/zsh
 
+setup_dir=${0:A:h}
+
 cd ~ || exit
 
 # Create symlinks for system files
@@ -110,3 +112,17 @@ else
   ln -s "$ghostty_config_source" "$ghostty_config_link" || exit 1
   echo "Ghostty config symlink created successfully!"
 fi
+
+# Raycast has no supported importer for our readable policy file.
+# Keep its manual steps visible when bootstrapping another Mac.
+echo ""
+echo "Raycast setup (manual):"
+echo "  Keep application launching enabled; disable non-app commands unless opted in."
+echo "  Set aliases: ChatGPT=openai, Claude=anthropic, Ghostty=terminal."
+echo "  Hide Apple's Terminal in Raycast; leave Ghostty enabled."
+echo "  Follow: $setup_dir/../raycast/README.md"
+echo "  These preferences are documented, not automatically applied by this script."
+echo ""
+
+# Apply the checked-in Claude, OpenAI, and Linear icons to installed apps.
+"$setup_dir/install-app-icons" || exit 1

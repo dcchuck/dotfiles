@@ -1,0 +1,21 @@
+#!/bin/zsh
+# Apply Finder custom icons without replacing signed application resources.
+set -eu
+script_dir=${0:A:h}
+if [[ "$(uname -s)" != Darwin ]]; then
+  echo 'Custom app icons require macOS.' >&2
+  exit 1
+fi
+case "${1:-}" in
+  ''|--dry-run|--restore) ;;
+  *) echo "Usage: $0 [--dry-run|--restore]" >&2; exit 2 ;;
+esac
+if (( $# > 1 )); then
+  echo "Usage: $0 [--dry-run|--restore]" >&2
+  exit 2
+fi
+if ! /usr/bin/xcrun --find swift >/dev/null 2>&1; then
+  echo 'Install Apple Command Line Tools with xcode-select --install, then retry.' >&2
+  exit 1
+fi
+exec /usr/bin/xcrun swift "$script_dir/lib/install-app-icons.swift" "$script_dir/../icons" "${1:-}"

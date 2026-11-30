@@ -1,0 +1,15 @@
+{
+  "description": "Desired Raycast configuration; documentation, not a native Raycast import file",
+  "applications_enabled": true,
+  "disabled_applications": ["com.apple.Terminal"],
+  "non_application_commands": "opt-in",
+  "allowed_commands": [],
+  "aliases": {
+    "ChatGPT": "openai",
+    "Claude": "anthropic",
+    "Ghostty": "terminal"
+  },
+  "include_files_in_root_search": false,
+  "include_contacts_in_root_search": false,
+  "fallback_commands": []
+}

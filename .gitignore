@@ -1,3 +1,4 @@
 *.swp
 zshrc.local
 .DS_Store
+*.rayconfig
